@@ -1,19 +1,19 @@
 {
   "version": 2,
   "source": "data/content.json",
-  "source_sha256": "463067d4249ea831f146519f24966c8be9b648d44e0013bdac896135f3a4402b",
+  "source_sha256": "b35c90978542f6410e166e37524ae5dee0bbf67e0cbff7e9643d26d368534736",
   "indexes": {
     "core": {
       "path": "assets/search-index.js",
       "documents": 680,
-      "terms": 33406,
-      "bytes": 3065037
+      "terms": 33405,
+      "bytes": 3064980
     },
     "citations": {
       "path": "assets/search-citations.js",
       "documents": 296,
       "terms": 58473,
-      "bytes": 8403995
+      "bytes": 8402457
     }
   },
   "autocomplete": {

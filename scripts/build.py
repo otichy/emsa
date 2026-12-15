@@ -21,6 +21,7 @@ from lxml import etree, html
 
 from drupal_dump import read_tables
 from build_search_index import build_search_index
+from editorial import DEPARTMENT_NAME, DEPARTMENT_URL, update_department
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Mluvnice současné angličtiny na pozadí češtiny"
@@ -70,6 +71,15 @@ class Site:
                   "emsa_taxonomy_term_data", "emsa_taxonomy_vocabulary",
                   "emsa_file_managed", "emsa_block", "emsa_block_custom"}
         self.tables = read_tables(source, lambda name: name in wanted or name.startswith("emsa_field_data_"))
+        self.editorial_updates = Counter()
+        for rows in self.tables.values():
+            for row in rows:
+                for key, value in row.items():
+                    if isinstance(value, str):
+                        updated = update_department(value)
+                        if updated != value:
+                            row[key] = updated
+                            self.editorial_updates["department_fields_updated"] += 1
         self.nodes = {r["nid"]: r for r in self.tables["emsa_node"] if r["status"] == 1}
         self.terms = {r["tid"]: r for r in self.tables["emsa_taxonomy_term_data"]}
         self.files = {r["fid"]: r for r in self.tables["emsa_file_managed"]}
@@ -404,13 +414,13 @@ class Site:
 <html lang="{'en' if nid in {698, 699, 700} else 'cs'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Mluvnice angličtiny</title><meta name="description" content="{description}">
-<link rel="stylesheet" href="{rel('assets/style.css')}">
+<script src="{rel('assets/theme.js')}"></script><link rel="stylesheet" href="{rel('assets/style.css')}">
 <script src="{rel('assets/site.js')}" defer></script><script src="{rel('assets/autocomplete.js')}" defer></script>{extra_scripts}</head>
 <body><a class="skip-link" href="#text">Přejít k textu</a>
 <header class="site-header"><div class="identity-row">
-<a class="faculty-brand" href="https://www.ff.cuni.cz/"><img class="faculty-logo" src="{rel('assets/brand/ff-uk-colour.png')}" width="3251" height="1326" alt="Filozofická fakulta Univerzity Karlovy"></a>
-<div class="project-identity"><a class="brand" href="{rel('index.html')}">Mluvnice angličtiny</a><p class="brand-author">Libuše Dušková a kol.</p><p class="department"><a href="https://uajd.ff.cuni.cz/">Ústav anglického jazyka a didaktiky</a></p></div></div>
-<div class="navigation-bar"><div class="header-inner"><nav aria-label="Hlavní navigace">{navigation}</nav>
+<a class="faculty-brand" href="https://www.ff.cuni.cz/"><img class="faculty-logo faculty-logo-light" src="{rel('assets/brand/ff-uk-colour.png')}" width="3251" height="1326" alt="Filozofická fakulta Univerzity Karlovy"><img class="faculty-logo faculty-logo-dark" src="{rel('assets/brand/ff-uk-white.png')}" width="1950" height="796" alt="Filozofická fakulta Univerzity Karlovy"></a>
+<div class="project-identity"><a class="brand" href="{rel('index.html')}">Mluvnice angličtiny</a><p class="brand-author">Libuše Dušková a kol.</p><p class="department"><a href="{DEPARTMENT_URL}">{DEPARTMENT_NAME}</a></p></div></div>
+<div class="navigation-bar"><div class="header-inner"><nav aria-label="Hlavní navigace">{navigation}<button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Tmavý režim" hidden><span class="theme-track" aria-hidden="true"></span><span>Tmavý režim</span></button></nav>
 <form class="search" role="search" action="{rel('hledat.html')}" method="get"><label class="sr-only" for="site-query">Hledat v mluvnici</label><input id="site-query" name="q" type="search" placeholder="Hledat v textu…" required><button type="submit">Hledat</button></form></div></div></header>
 <div class="layout"><aside><details class="section-nav" open><summary>Navigace v mluvnici</summary>{self.sidebar(current, nid)}</details></aside>
 <main id="text" tabindex="-1"><div class="breadcrumbs">{crumb}</div><p class="eyebrow">{esc(kind)}</p><h1>{active_title}</h1>{content}</main></div>
@@ -434,7 +444,7 @@ class Site:
         self.out.mkdir(parents=True, exist_ok=True)
         self.write(".nojekyll", "")
         (self.out / "assets").mkdir(exist_ok=True)
-        for filename in ["style.css", "site.js", "search.js", "autocomplete.js"]:
+        for filename in ["style.css", "site.js", "search.js", "autocomplete.js", "theme.js"]:
             shutil.copyfile(ROOT / "static" / filename, self.out / "assets" / filename)
         brand_assets = self.out / "assets" / "brand"
         brand_assets.mkdir(exist_ok=True)
@@ -533,7 +543,7 @@ class Site:
 <p id="search-status" role="status" aria-live="polite"></p><ol id="search-results" class="search-results"></ol><noscript><p>Pro fulltextové hledání zapněte JavaScript. Bez něj lze hledat přímo na stránce <a href="cela-mluvnice.html">celé mluvnice</a> pomocí Ctrl+F.</p></noscript>'''
         self.write("hledat.html", self.shell("hledat.html", "Hledat v textu", search_content, extra_scripts='<script src="assets/search-index.js" defer></script><script src="assets/search.js" defer></script>'))
 
-        self.write("kontakt/index.html", self.shell("kontakt/index.html", "Kontakt", '<p>Kontakt uvedený v původním projektu:</p><p><a href="mailto:ondrej.tichy@ff.cuni.cz">ondrej.tichy@ff.cuni.cz</a></p><p>Ústav anglického jazyka a didaktiky, Filozofická fakulta Univerzity Karlovy.</p>'))
+        self.write("kontakt/index.html", self.shell("kontakt/index.html", "Kontakt", f'<p>Kontakt uvedený v původním projektu:</p><p><a href="mailto:ondrej.tichy@ff.cuni.cz">ondrej.tichy@ff.cuni.cz</a></p><p><a href="{DEPARTMENT_URL}">{DEPARTMENT_NAME}</a>, Filozofická fakulta Univerzity Karlovy.</p>'))
         self.build_single_page()
         for nid in self.nodes:
             for route in [f"node/{nid}", *self.aliases[nid]]:
@@ -544,6 +554,7 @@ class Site:
 <p>Text, číslování, příklady, tabulky a poznámky jsou zachovány. Odkazy mezi kapitolami vedou na místní stránky; jednoznačné chyby v adresách byly opraveny a chybějící kotvy u písmen pododdílů doplněny. Dříve rozbalovaný doplňkový text je přímo viditelný. Navigace a hledání jsou přizpůsobeny statické verzi. Texty o projektu a nápověda popisují původní web.</p>
 <p>Databázová záloha neobsahuje binární soubory obrázků, PDF ani zvukových nahrávek. Obrazové prvky a přehrávače Flash byly vynechány; u bibliografických záznamů jsou uvedeny názvy nedochovaných příloh. Externí odkazy jsou převzaty z původního webu a mohou být neaktuální.</p>
 <p>Z úvodní stránky bylo odstraněno sedm vložených reklamních odkazů nesouvisejících s mluvnicí. Odborný text nebyl redakčně upravován.</p>
+<p>Na žádost správce webu byl název pracoviště ve všech tvarech aktualizován na Oddělení anglického jazyka a jeho domovský odkaz na https://oajd.ff.cuni.cz/.</p>
 <p>Autorství a informace o původním souhlasu s elektronickým vydáním zůstávají zachovány. Obnova nepřidává novou licenci k původním textům.</p></div>'''
         self.write("o-obnove.html", self.shell("o-obnove.html", "O této obnově", about))
         json_write(self.out / "data" / "content.json", self.public)
@@ -558,6 +569,7 @@ class Site:
             "book_pages_with_body": sum(bool(self.textfield(n, "body")) for n in self.books),
             "book_sections_without_body": [{"id": n, "title": self.nodes[n]["title"], "children": len(self.children[n])} for n in self.order if not self.textfield(n, "body")],
             "cleanups": dict(self.cleanups),
+            "editorial_updates": dict(self.editorial_updates),
             "link_repairs": [{"node": nid, "original": url, "destination": target, "occurrences": count} for (nid, url, target), count in sorted(self.repairs.items())],
             "missing_assets": [{"node": nid, "reference": ref, "occurrences": count} for (nid, ref), count in sorted(self.missing_assets.items())],
             "unresolved_original_links": [{"node": nid, "url": url, "occurrences": count} for (nid, url), count in sorted(self.unresolved.items())],

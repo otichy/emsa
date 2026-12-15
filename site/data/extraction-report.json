@@ -205,6 +205,9 @@
     "embed_removed": 5,
     "injected_advertising_links_removed": 7
   },
+  "editorial_updates": {
+    "department_fields_updated": 13
+  },
   "link_repairs": [
     {
       "node": 32,

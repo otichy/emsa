@@ -10,6 +10,7 @@
     "Citation catalogue: all 296 records; author filter works",
     "Mobile: collapsed navigation; no horizontal page overflow on home, chapter, table and search pages",
     "FF UK branding: original colour/inverse logos load, proportions are preserved, header/navigation/footer fit 320–1440 px",
+    "Department attribution and links updated; theme switch, OS preference, saved choice, inverse logo, responsive dark layout and white printing verified",
     "Offline file://: local scripts, search submission and chapter navigation work"
   ],
   "javascript_errors": []

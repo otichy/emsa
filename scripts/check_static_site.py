@@ -33,7 +33,7 @@ def check(output):
     output = output.resolve()
     files = {Path(os.path.abspath(path)) for path in output.rglob("*") if path.is_file()}
     required = ["index.html", ".nojekyll", "hledat.html", "assets/search-index.js",
-                "assets/search-citations.js", "assets/search-suggestions.js", "assets/autocomplete.js"]
+                "assets/search-citations.js", "assets/search-suggestions.js", "assets/autocomplete.js", "assets/theme.js"]
     errors = [f"Missing required file: {name}" for name in required if output / name not in files]
     documents = {}
     for path in files:

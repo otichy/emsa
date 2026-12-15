@@ -67,6 +67,8 @@ The design follows the supplied [FF UK colour guide](brand/JVS%20FF%20UK_barvy.p
 
 The masthead, navy navigation, red actions, faculty footer, and sans-serif typography apply across every page, including search and the printable edition. Content and reading order are unchanged. All branding assets are local, so the website remains usable offline.
 
+The **Tmavý režim** switch in the main menu selects the dark or light theme. The initial theme follows the operating system; an explicit choice is saved locally and takes precedence on subsequent pages and visits. Dark mode uses the supplied inverse faculty logo and includes search/autocomplete, tables, and notes. Printing always uses a white background.
+
 Silka Regular and Regular Italic are self-hosted from the supplied webfont package, in WOFF2 with WOFF fallbacks. They load locally through `@font-face`, including when the site is opened directly from disk; `font-display: swap` keeps text visible while they load. The accompanying webfont licence is copied to `site/assets/fonts/`. Arial remains the fallback for unavailable glyphs or blocked font downloads. The supplied package contains no bold face, so browsers synthesize bold headings and emphasis; an actual Silka Bold webfont can replace this later. No additional logo format is required. Larken appears only in the supplied logo artwork, as required by the guide.
 
 To deploy, upload the **contents of `site/`** to the static host. The generated site is self-contained; the SQL dump and Python scripts are not part of the deployed website. It can be served from a subdirectory without configuration.
@@ -94,6 +96,8 @@ Seven unrelated advertising links injected into the original homepage were remov
 The dump contains no actual image, PDF, or audio files. Decorative images and Flash players are omitted, and citation pages identify missing attachments by filename. Database text transcriptions are preserved where available; they may contain errors from PDF extraction. Original external links are retained but are not downloaded or guaranteed to work. Ambiguous source references are documented in the reports rather than guessed. The original help/project pages describe the former website.
 
 The original publication's permissions and authorship are retained; this reconstruction grants no new licence to its texts.
+
+At the site's maintainer's request, the department attribution has been updated throughout the public text and metadata to **Oddělení anglického jazyka**, with the appropriate Czech inflected forms, and institutional home-page links now point to <https://oajd.ff.cuni.cz/>. Deep links to historical staff/publication resources retain their original destinations. This update is applied by `scripts/editorial.py` during extraction; the SQL backup is unchanged, and the search indexes are regenerated from the updated content.
 
 ## Files
 

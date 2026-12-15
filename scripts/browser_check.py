@@ -23,15 +23,18 @@ def run():
     errors = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge", headless=True)
-        page = browser.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1, color_scheme="light")
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto("http://127.0.0.1:8765/", wait_until="networkidle")
         assert page.locator("h1").inner_text() == "Mluvnice současné angličtiny na pozadí češtiny"
         assert page.locator(".contents a").count() == 673
         assert page.locator("a[href*=fbasportsonline]").count() == 0
-        assert page.locator('.faculty-brand img').evaluate('(img) => img.complete && img.naturalWidth > 0')
+        assert page.locator('.faculty-brand img:visible').evaluate('(img) => img.complete && img.naturalWidth > 0')
         assert page.locator('.faculty-brand').get_attribute('href') == 'https://www.ff.cuni.cz/'
         assert page.locator('.brand').inner_text() == 'Mluvnice angličtiny'
+        assert page.locator('.department a').inner_text() == 'Oddělení anglického jazyka'
+        assert page.locator('.department a').get_attribute('href') == 'https://oajd.ff.cuni.cz/'
+        assert 'Oddělením anglického jazyka' in page.locator('article.prose').inner_text()
         faces = page.evaluate('''async () => {
           const regular = await document.fonts.load('400 18px "Silka"');
           const italic = await document.fonts.load('italic 400 18px "Silka"');
@@ -163,11 +166,52 @@ def run():
             page.goto("http://127.0.0.1:8765/8.44.3/index.html", wait_until="networkidle")
             dimensions = page.evaluate('({width:innerWidth, scroll:document.documentElement.scrollWidth})')
             assert dimensions["scroll"] <= dimensions["width"] + 1, (width, dimensions)
-            logo = page.locator('.faculty-logo').evaluate('(img) => ({width:img.width,height:img.height,nw:img.naturalWidth,nh:img.naturalHeight})')
+            logo = page.locator('.faculty-logo:visible').evaluate('(img) => ({width:img.width,height:img.height,nw:img.naturalWidth,nh:img.naturalHeight})')
             assert abs(logo['width'] / logo['height'] - logo['nw'] / logo['nh']) < .06
         page.locator('.site-footer').scroll_into_view_if_needed()
         assert page.locator('.footer-brand img').evaluate('(img) => img.complete && img.naturalWidth > 0')
         results.append("FF UK branding: original colour/inverse logos load, proportions are preserved, header/navigation/footer fit 320–1440 px")
+
+        # A manual choice overrides the system and survives navigation/reload.
+        page.goto('http://127.0.0.1:8765/', wait_until='networkidle')
+        assert page.locator('html').get_attribute('data-theme') == 'light'
+        page.get_by_role('switch', name='Tmavý režim').click()
+        assert page.get_by_role('switch').get_attribute('aria-checked') == 'true'
+        assert page.locator('html').get_attribute('data-theme') == 'dark'
+        assert page.locator('.faculty-logo-dark').is_visible()
+        page.locator('#site-query').fill('podmet')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        page.screenshot(path=str(OUTPUT / 'dark-autocomplete-desktop.png'), full_page=False)
+        page.locator('#site-query').press('Escape')
+        page.goto('http://127.0.0.1:8765/8.44.3/index.html', wait_until='networkidle')
+        assert page.locator('html').get_attribute('data-theme') == 'dark'
+        page.reload(wait_until='networkidle')
+        assert page.locator('html').get_attribute('data-theme') == 'dark'
+        page.emulate_media(color_scheme='dark')
+        page.get_by_role('switch').click()
+        assert page.locator('html').get_attribute('data-theme') == 'light'
+        page.emulate_media(color_scheme='light')
+        page.get_by_role('switch').click()
+        page.emulate_media(media='print')
+        assert page.evaluate('getComputedStyle(document.body).backgroundColor') == 'rgb(255, 255, 255)'
+        page.emulate_media(media='screen')
+        for width in [320, 390, 800, 900, 1100, 1440]:
+            page.set_viewport_size({'width':width, 'height':900})
+            page.goto('http://127.0.0.1:8765/3.11.23/index.html', wait_until='networkidle')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        page.set_viewport_size({'width':390, 'height':844})
+        page.goto('http://127.0.0.1:8765/8.44.3/index.html', wait_until='networkidle')
+        page.screenshot(path=str(OUTPUT / 'dark-chapter-mobile.png'), full_page=False)
+        page.get_by_role('switch').click()
+        system_context = browser.new_context(color_scheme='dark')
+        system_page = system_context.new_page()
+        system_page.goto('http://127.0.0.1:8765/', wait_until='networkidle')
+        assert system_page.locator('html').get_attribute('data-theme') == 'dark'
+        system_page.emulate_media(color_scheme='light')
+        system_page.wait_for_function('document.documentElement.dataset.theme === "light"')
+        assert system_page.locator('html').get_attribute('data-theme') == 'light'
+        system_context.close()
+        results.append('Department attribution and links updated; theme switch, OS preference, saved choice, inverse logo, responsive dark layout and white printing verified')
 
         # file:// must work without fetch, a server, or any internet connection.
         page.set_viewport_size({"width": 1280, "height": 900})

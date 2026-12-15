@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 from lxml import html
 
 from build import ROOT, Site, plain
+from editorial import OLD_DEPARTMENT, OLD_DEPARTMENT_URL
 
 
 def validate(source, output):
@@ -76,6 +77,11 @@ def validate(source, output):
             errors.append({"node": nid, "error": "Combined-book text differs from source"})
 
     for page in pages:
+        if OLD_DEPARTMENT.search(plain(page["html"])) or OLD_DEPARTMENT_URL.search(page["html"]):
+            errors.append({"node": page["id"], "error": "Outdated department reference remains"})
+        for field in page["metadata"]:
+            if any(OLD_DEPARTMENT.search(value) for value in field["values"]):
+                errors.append({"node": page["id"], "error": "Outdated department metadata remains"})
         if re.search(r"Deneme Bonusu|sweet bonanza", page["html"], re.I):
             errors.append({"node": page["id"], "error": "Injected advertising remains"})
     result = {"html_files_checked": len(docs), "published_nodes_checked": len(by_id),
