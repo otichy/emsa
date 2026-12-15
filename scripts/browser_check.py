@@ -41,6 +41,34 @@ def run():
         page.screenshot(path=str(OUTPUT / "homepage-desktop.png"), full_page=False)
         results.append("Desktop home page: full 673-page contents; no advertising")
 
+        # Header suggestions load a small independent index on demand.
+        assert not page.evaluate('Boolean(window.MLUVNICE_SUGGESTIONS)')
+        page.locator('#site-query').fill('podmet')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        assert page.locator('#site-query-suggestions [role=option]').count() > 1
+        assert not page.evaluate('Boolean(window.MLUVNICE_SEARCH)')
+        page.locator('#site-query').press('Escape')
+        assert page.locator('#site-query').get_attribute('aria-expanded') == 'false'
+        page.locator('#site-query').fill('8.33')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        page.locator('#site-query').press('ArrowDown')
+        assert page.locator('#site-query').get_attribute('aria-activedescendant')
+        page.locator('#site-query').press('Enter')
+        page.wait_for_url('**/8.33/index.html')
+        page.locator('#site-query').fill('podmet')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        page.locator('#site-query').press('Enter')
+        page.wait_for_url('**/hledat.html?q=podmet')
+        assert page.locator('#search-results h2 a').count() > 0
+        page.locator('#query').fill('faktiv')
+        page.locator('#query-suggestions').wait_for(state='visible')
+        completion = page.locator('#query-suggestions [role=option]').filter(has_text='Doplnit a hledat').first
+        completed_query = completion.locator('.suggestion-title').inner_text()
+        completion.click()
+        assert page.locator('#query').input_value() == completed_query
+        assert page.locator('#search-results h2 a').count() > 0
+        results.append('Autocomplete: lazy loading, Czech accent folding, keyboard selection/Escape, chapter navigation, ordinary Enter and word completion')
+
         page.goto("http://127.0.0.1:8765/8.44.3/index.html", wait_until="networkidle")
         assert page.locator(".supplement").is_visible()
         assert "Distribuce v registrech" in page.locator(".supplement").inner_text()
@@ -121,6 +149,11 @@ def run():
             assert dimensions["scroll"] <= dimensions["width"] + 1, (path, dimensions)
         page.goto("http://127.0.0.1:8765/8.44.3/index.html", wait_until="networkidle")
         page.screenshot(path=str(OUTPUT / "chapter-mobile.png"), full_page=False)
+        page.locator('#site-query').fill('podmet')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        bounds = page.locator('#site-query-suggestions').bounding_box()
+        assert bounds['x'] >= 0 and bounds['x'] + bounds['width'] <= 391, bounds
+        page.locator('#site-query').press('Escape')
         results.append("Mobile: collapsed navigation; no horizontal page overflow on home, chapter, table and search pages")
 
         # The institutional header, nav, and footer must fit intermediate widths
@@ -143,6 +176,12 @@ def run():
         page.goto((ROOT / "site/hledat.html").as_uri() + "?q=podmet", wait_until="load")
         assert page.evaluate('''async () => (await document.fonts.load('400 18px "Silka"')).some(face => face.status === 'loaded')''')
         assert page.locator("#search-results h2 a").count() > 0
+        page.locator('#site-query').fill('8.33')
+        page.locator('#site-query-suggestions').wait_for(state='visible')
+        page.locator('#site-query-suggestions [role=option]').first.click()
+        assert '/8.33/' in page.url
+        assert page.url.startswith('file://')
+        page.goto((ROOT / "site/hledat.html").as_uri() + "?q=podmet", wait_until="load")
         page.locator("#query").fill("gerundium")
         page.locator("#fulltext-search button").click()
         assert page.locator("#search-results h2 a").count() > 0

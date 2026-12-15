@@ -1,6 +1,7 @@
 {
   "checks": [
     "Desktop home page: full 673-page contents; no advertising",
+    "Autocomplete: lazy loading, Czech accent folding, keyboard selection/Escape, chapter navigation, ordinary Enter and word completion",
     "Self-hosted Silka: regular and italic webfonts load; chapter italics render using the custom font",
     "Chapter: original formatting, supplemental text, chapter navigation",
     "Search: Czech accents, highlighted results, chapter-number ranking and navigation",
