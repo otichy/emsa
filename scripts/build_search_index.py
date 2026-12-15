@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -73,6 +73,26 @@ def make_index(pages):
             "postings": [postings[word] for word in vocabulary]}
 
 
+def make_suggestions(index):
+    chapters = []
+    variants = defaultdict(Counter)
+    for document in index["documents"]:
+        if document["type"] != "book":
+            continue
+        chapters.append({key: document[key] for key in ["title", "path"]})
+        for word in TOKEN.findall(document["title"].lower() + " " + document["text"].lower()):
+            if word.isalpha() and 3 <= len(word) <= 40:
+                variants[normalize(word)][word] += 1
+    frequencies = dict(zip(index["vocabulary"], map(len, index["postings"])))
+    terms = []
+    for word in sorted(variants):
+        if frequencies.get(word, 0) < 2:
+            continue
+        display = min(variants[word], key=lambda value: (-variants[word][value], value))
+        terms.append([display, word, frequencies[word]])
+    return {"version": 1, "chapters": chapters, "terms": terms}
+
+
 def build_search_index(output):
     source = output / "data/content.json"
     raw = source.read_bytes()
@@ -84,8 +104,11 @@ def build_search_index(output):
     assets.mkdir(parents=True, exist_ok=True)
     report = {"version": 2, "source": "data/content.json",
               "source_sha256": hashlib.sha256(raw).hexdigest(), "indexes": {}}
+    core = None
     for name, documents in groups.items():
         index = make_index(documents)
+        if name == "core":
+            core = index
         payload = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
         payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
         filename = "search-index.js" if name == "core" else "search-citations.js"
@@ -94,6 +117,12 @@ def build_search_index(output):
                           f'window.MLUVNICE_SEARCH.{name}=' + payload + ';\n', encoding="utf-8", newline="\n")
         report["indexes"][name] = {"path": f"assets/{filename}", "documents": len(documents),
                                     "terms": len(index["vocabulary"]), "bytes": target.stat().st_size}
+    suggestions = make_suggestions(core)
+    target = assets / "search-suggestions.js"
+    payload = json.dumps(suggestions, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    target.write_text("window.MLUVNICE_SUGGESTIONS=" + payload + ";\n", encoding="utf-8", newline="\n")
+    report["autocomplete"] = {"path": "assets/search-suggestions.js", "chapters": len(suggestions["chapters"]),
+                               "terms": len(suggestions["terms"]), "bytes": target.stat().st_size}
     (output / "data/search-index-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 

@@ -405,7 +405,7 @@ class Site:
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Mluvnice angličtiny</title><meta name="description" content="{description}">
 <link rel="stylesheet" href="{rel('assets/style.css')}">
-<script src="{rel('assets/site.js')}" defer></script>{extra_scripts}</head>
+<script src="{rel('assets/site.js')}" defer></script><script src="{rel('assets/autocomplete.js')}" defer></script>{extra_scripts}</head>
 <body><a class="skip-link" href="#text">Přejít k textu</a>
 <header class="site-header"><div class="identity-row">
 <a class="faculty-brand" href="https://www.ff.cuni.cz/"><img class="faculty-logo" src="{rel('assets/brand/ff-uk-colour.png')}" width="3251" height="1326" alt="Filozofická fakulta Univerzity Karlovy"></a>
@@ -432,8 +432,9 @@ class Site:
 
     def build(self):
         self.out.mkdir(parents=True, exist_ok=True)
+        self.write(".nojekyll", "")
         (self.out / "assets").mkdir(exist_ok=True)
-        for filename in ["style.css", "site.js", "search.js"]:
+        for filename in ["style.css", "site.js", "search.js", "autocomplete.js"]:
             shutil.copyfile(ROOT / "static" / filename, self.out / "assets" / filename)
         brand_assets = self.out / "assets" / "brand"
         brand_assets.mkdir(exist_ok=True)

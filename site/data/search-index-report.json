@@ -15,5 +15,11 @@
       "terms": 58473,
       "bytes": 8403995
     }
+  },
+  "autocomplete": {
+    "path": "assets/search-suggestions.js",
+    "chapters": 673,
+    "terms": 14309,
+    "bytes": 409590
   }
 }

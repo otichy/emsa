@@ -154,6 +154,20 @@ aside { padding: 2.6rem 1.8rem; border-right: 1px solid var(--line); background:
 .search-results h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
 .search-results p { margin: .5rem 0; font-size: .96rem; line-height: 1.75; }
 .search-results small { color: var(--muted); }
+.autocomplete { position: relative; min-width: 0; }
+.autocomplete > input { width: 100%; }
+.search .autocomplete { width: 210px; }
+.search .autocomplete input { width: 100%; }
+.fulltext-search .autocomplete { flex: 1; }
+.suggestions { position: absolute; z-index: 100; top: calc(100% + .4rem); left: 0; right: 0; max-height: min(440px, 55vh); overflow-y: auto; margin: 0; padding: 0; border: 1px solid #9aafbc; border-radius: 2px; background: #fff; box-shadow: 0 6px 20px #10263b26; color: var(--navy); list-style: none; font-size: .88rem; line-height: 1.45; }
+.search .suggestions { left: auto; right: 0; width: 420px; max-width: calc(100vw - 4rem); }
+.suggestions > li { margin: 0; padding: .7rem .85rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.suggestions > li:last-child { border-bottom: 0; }
+.suggestions > li[aria-selected=true] { background: var(--tint); box-shadow: inset 3px 0 var(--red); }
+.suggestion-title, .suggestion-kind { display: block; }
+.suggestion-title { overflow-wrap: anywhere; }
+.suggestion-kind { margin-top: .2rem; color: var(--muted); font-size: .71rem; }
+.suggestions mark { padding: 0; background: transparent; color: var(--navy); font-weight: 700; }
 mark { padding: .05em; background: #f7d6d9; color: var(--navy-dark); }
 .book-section { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .book-section > h2 { font-size: 1.5rem; }
@@ -189,6 +203,7 @@ mark { padding: .05em; background: #f7d6d9; color: var(--navy-dark); }
   .header-inner > nav a { padding-left: .8rem; padding-right: .8rem; }
   .header-inner > nav a:first-child { margin-left: -.8rem; }
   .search input { width: 180px; }
+  .search .autocomplete { width: 180px; }
 }
 @media (max-width: 800px) {
   .identity-row { gap: .7rem; }
@@ -199,6 +214,8 @@ mark { padding: .05em; background: #f7d6d9; color: var(--navy-dark); }
   .header-inner > nav { flex-basis: 100%; }
   .search { flex-basis: 100%; }
   .search input { flex: 1; width: auto; }
+  .search .autocomplete { flex: 1; width: auto; }
+  .search .suggestions { left: 0; right: auto; }
 }
 @media (max-width: 700px) {
   .identity-row { min-height: 0; align-items: flex-start; flex-direction: column; gap: 0; padding: 0 1.2rem 1.1rem; }

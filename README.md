@@ -41,7 +41,9 @@ python scripts/validate.py path/to/dump.sql path/to/output
 
 ## Search index
 
-Search runs entirely in the browser. The index is generated ahead of time; no database or search server is used at runtime. The grammar index is loaded on the search page, and the citation index is loaded only when searching citations or all content. Normal chapter pages load neither index.
+Search runs entirely in the browser. The index is generated ahead of time; no database or search server is used at runtime. The grammar index is loaded on the search page, and the citation index is loaded only when searching citations or all content. Normal chapter pages load neither full-text index.
+
+Both search boxes offer chapter and word suggestions after two characters. Suggestions support Czech accent folding, mouse/touch selection, Up/Down, Enter, and Escape, with combobox/listbox semantics for assistive technology. Selecting a chapter opens it directly; selecting a word completes the query and searches. Enter without a selected suggestion runs the ordinary full-text search. The smaller `assets/search-suggestions.js` file loads only when suggestions are first needed and also works offline.
 
 The full build creates the indexes automatically. To rebuild **only the indexes** after editing `site/data/content.json`, run:
 
@@ -55,7 +57,7 @@ Or supply a different site directory:
 python scripts/build_search_index.py path/to/site
 ```
 
-This separate command uses only the Python standard library and does not read the SQL dump or rebuild any HTML. Publish the regenerated `assets/search-index.js` and `assets/search-citations.js` together with the site. `data/search-index-report.json` records coverage and the source checksum. If editing HTML directly, update its corresponding `html` field in `data/content.json` before rebuilding the index.
+This separate command uses only the Python standard library and does not read the SQL dump or rebuild any HTML. Publish the regenerated `assets/search-index.js`, `assets/search-citations.js`, and `assets/search-suggestions.js` together with the site. `data/search-index-report.json` records coverage and the source checksum. If editing HTML directly, update its corresponding `html` field in `data/content.json` before rebuilding the index.
 
 The [search page](site/hledat.html) supports multiple words (all must match), Czech queries with or without accents, prefixes such as `podmet`, chapter numbers such as `8.33`, and exact phrases such as `"present perfect"`. Title and exact chapter matches rank first. The indexes load as local scripts, so search also works when opening the site directly with `file://`.
 
@@ -68,6 +70,18 @@ The masthead, navy navigation, red actions, faculty footer, and sans-serif typog
 Silka Regular and Regular Italic are self-hosted from the supplied webfont package, in WOFF2 with WOFF fallbacks. They load locally through `@font-face`, including when the site is opened directly from disk; `font-display: swap` keeps text visible while they load. The accompanying webfont licence is copied to `site/assets/fonts/`. Arial remains the fallback for unavailable glyphs or blocked font downloads. The supplied package contains no bold face, so browsers synthesize bold headings and emphasis; an actual Silka Bold webfont can replace this later. No additional logo format is required. Larken appears only in the supplied logo artwork, as required by the guide.
 
 To deploy, upload the **contents of `site/`** to the static host. The generated site is self-contained; the SQL dump and Python scripts are not part of the deployed website. It can be served from a subdirectory without configuration.
+
+## GitHub Pages
+
+The repository is `otichy/emsa`; the Pages URL is <https://otichy.github.io/emsa/>. The workflow in `.github/workflows/pages.yml` checks the generated files and publishes **only `site/`** on pushes to `main` that change the website or deployment workflow. It can also be started manually from the Actions tab. Pages must use **GitHub Actions** as its publishing source in the repository settings.
+
+The deployment uses the checked-in generated website and does not need the database dump. Regenerate the site or search indexes locally as needed, then commit the changed files under `site/` and push them to `main`. Relative asset and chapter links work under the `/emsa/` project path. Before publishing, the workflow runs:
+
+```powershell
+python scripts/check_static_site.py site
+```
+
+This standard-library check verifies local HTML/CSS references and anchors, required search assets, and the absence of SQL files in the publication directory.
 
 ## Recovery details
 
@@ -91,6 +105,7 @@ The original publication's permissions and authorship are retained; this reconst
 | `scripts/drupal_dump.py` | Non-executing MySQL INSERT reader |
 | `scripts/build.py` | Content extraction and HTML generation |
 | `scripts/build_search_index.py` | Standalone offline full-text index generator |
+| `scripts/check_static_site.py` | Database-free checks used by GitHub Pages |
 | `scripts/validate.py` | Text fidelity, hierarchy, and link validation |
 | `scripts/browser_check.py` | Optional Playwright checks using installed Edge |
 
