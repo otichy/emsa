@@ -125,18 +125,18 @@ main:focus { outline: none; }
 .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1380px; min-height: 60vh; margin: auto; }
 aside { padding: 2.6rem 1.8rem; border-right: 1px solid var(--line); background: var(--surface-subtle); font-size: .84rem; }
 .section-nav > summary { display: none; }
-.section-nav nav > h2 { margin: 0 0 1rem; color: var(--navy); font-size: .76rem; letter-spacing: .075em; text-transform: uppercase; }
-.section-nav nav > h2:not(:first-child) { margin-top: 2rem; }
+.section-nav h2 { margin: 0 0 1rem; color: var(--navy); font-size: .76rem; letter-spacing: .075em; text-transform: uppercase; }
+.sidebar-context { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid var(--border-strong); }
 .section-nav ul { padding: 0; list-style: none; }
 .section-nav li { margin: 0; }
 .section-nav a { display: block; padding: .4rem .1rem; color: var(--navy); text-decoration: none; }
 .section-nav a:hover { color: var(--link-hover); text-decoration: underline; }
 .section-nav .toc { margin: 0 0 1.2rem; }
-.section-nav .current { padding-left: .65rem; border-left: 3px solid var(--red); background: var(--tint); }
-.section-nav .current a { font-weight: 700; }
+.section-nav .current, .section-nav .current-section { padding-left: .65rem; border-left: 3px solid var(--red); background: var(--tint); }
+.section-nav .current a, .section-nav .current-section > a { font-weight: 700; }
 .section-nav .trail { font-size: .8rem; }
 .section-nav .siblings { padding-top: .6rem; border-top: 1px solid var(--line); line-height: 1.5; }
-.all-toc { margin-top: 1.4rem; padding-top: 1rem !important; border-top: 1px solid var(--line); font-weight: 700; }
+.all-toc { margin-top: .5rem; padding-top: .4rem !important; font-weight: 700; }
 .breadcrumbs { margin-bottom: 1.7rem; color: var(--muted); font-size: .77rem; line-height: 1.8; }
 .breadcrumbs a { text-decoration: none; }
 .breadcrumbs a:hover { text-decoration: underline; }

@@ -190,8 +190,9 @@ class Site:
         result = posixpath.relpath(path or current, posixpath.dirname(current) or ".")
         return result + ("#" + quote(fragment, safe="./:-_") if sep else "")
 
-    def link(self, current, nid, label=None):
-        return f'<a href="{esc(self.relative(current, self.paths[nid]))}">{esc(label or self.nodes[nid]["title"])}</a>'
+    def link(self, current, nid, label=None, *, aria_current=None):
+        state = f' aria-current="{esc(aria_current)}"' if aria_current else ""
+        return f'<a href="{esc(self.relative(current, self.paths[nid]))}"{state}>{esc(label or self.nodes[nid]["title"])}</a>'
 
     def resolve(self, url, current, nid):
         if not url or url.startswith("#"):
@@ -389,28 +390,33 @@ class Site:
             parts.append('<p class="source-note">Přílohy původního záznamu: ' + esc("; ".join(attachments)) + ". Soubory nejsou součástí databázové zálohy.</p>")
         return "".join(parts)
 
-    def toc(self, current, parent=None, full=False):
+    def toc(self, current, parent=None, full=False, selected=None):
         items = []
         for nid in self.children[parent]:
-            sub = self.toc(current, nid, True) if full and self.children[nid] else ""
-            items.append(f"<li>{self.link(current, nid)}{sub}</li>")
+            sub = self.toc(current, nid, True, selected) if full and self.children[nid] else ""
+            active = nid == selected
+            state = ("page" if self.paths[nid] == current else "location") if active else None
+            item_class = ' class="current-section"' if active else ""
+            items.append(f"<li{item_class}>{self.link(current, nid, aria_current=state)}{sub}</li>")
         return '<ul class="toc">' + "".join(items) + "</ul>" if items else ""
 
     def sidebar(self, current, nid=None):
-        parts = ['<nav aria-label="Oddíly mluvnice"><h2>Mluvnice</h2>', self.toc(current)]
+        selected = self.books.get(nid, {}).get("bid")
+        parts = ['<nav aria-label="Oddíly mluvnice"><section class="sidebar-main" aria-label="Obsah mluvnice"><h2>Mluvnice</h2>',
+                 self.toc(current, selected=selected),
+                 f'<a class="all-toc" href="{self.relative(current, "index.html")}#obsah">Úplný obsah →</a></section>']
         if nid in self.books:
             trail, parent = [], self.parents[nid]
             while parent is not None:
                 trail.append(parent)
                 parent = self.parents[parent]
             if trail:
-                parts.append('<h2>V tomto oddílu</h2><ul class="trail">' + "".join(f'<li>{self.link(current, n)}</li>' for n in reversed(trail)) + "</ul>")
-            if self.parents[nid] is not None:
+                parts.append('<section class="sidebar-context" aria-label="V této kapitole"><h2>V této kapitole</h2><ul class="trail">' + "".join(f'<li>{self.link(current, n)}</li>' for n in reversed(trail)) + "</ul>")
                 siblings = self.children[self.parents[nid]]
                 parts.append('<ul class="siblings">' + "".join(
-                    ('<li class="current">' if n == nid else '<li>') + self.link(current, n) + '</li>'
-                    for n in siblings) + '</ul>')
-        parts.append(f'<a class="all-toc" href="{self.relative(current, "index.html")}#obsah">Úplný obsah →</a></nav>')
+                    ('<li class="current">' if n == nid else '<li>') + self.link(current, n, aria_current="page" if n == nid else None) + '</li>'
+                    for n in siblings) + '</ul></section>')
+        parts.append('</nav>')
         return "".join(parts)
 
     def shell(self, current, title, content, nid=None, kind="Mluvnice", extra_scripts=""):
