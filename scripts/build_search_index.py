@@ -1,7 +1,8 @@
-"""Build static full-text indexes without reading SQL or rebuilding the site.
+"""Sync public content from HTML, then rebuild full-text/autocomplete indexes.
 
 Usage: python scripts/build_search_index.py [site-directory]
-Input: site/data/content.json. Requires only the Python standard library.
+The JSON supplies canonical page paths and IDs; HTML supplies titles and bodies.
+Requires only the Python standard library. Does not read SQL or rewrite HTML.
 """
 from __future__ import annotations
 
@@ -9,6 +10,7 @@ import hashlib
 import json
 import re
 import sys
+import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
@@ -49,6 +51,135 @@ def plain(fragment):
     parser.feed(fragment)
     parser.close()
     return re.sub(r"\s+", " ", "".join(parser.parts)).strip()
+
+
+class PageContent(HTMLParser):
+    """Capture exact inner HTML, excluding the surrounding site navigation."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+            "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.lines = [0] + [match.end() for match in re.finditer("\n", source)]
+        self.stack = []
+        self.headings = []
+        self.bodies = []
+        self.metadata = []
+        self.has_metadata = False
+        self.feed(source)
+        self.close()
+        if len(self.headings) != 1 or len(self.bodies) != 1:
+            raise ValueError("Expected one <h1> and one <article class=\"prose\"> inside <main>")
+        if not plain(self.headings[0]):
+            raise ValueError("The page heading is empty")
+
+    def source_offset(self):
+        line, column = self.getpos()
+        return self.lines[line - 1] + column
+
+    def handle_starttag(self, tag, attributes):
+        if tag in self.VOID:
+            return
+        attributes = dict(attributes)
+        inside_main = any(entry["tag"] == "main" for entry in self.stack)
+        is_metadata = tag == "dl" and "metadata" in attributes.get("class", "").split()
+        if inside_main and is_metadata:
+            self.has_metadata = True
+        capture = None
+        if inside_main:
+            if tag == "h1":
+                capture = "heading"
+            elif tag == "article" and "prose" in attributes.get("class", "").split():
+                capture = "body"
+            elif tag in {"dt", "dd"}:
+                parent = next((entry for entry in reversed(self.stack) if entry["tag"] == "dl"), None)
+                if parent and parent["metadata"]:
+                    capture = tag
+        self.stack.append({"tag": tag, "capture": capture,
+                           "start": self.source_offset() + len(self.get_starttag_text()),
+                           "metadata": is_metadata})
+
+    def handle_startendtag(self, tag, attributes):
+        self.handle_starttag(tag, attributes)
+        if tag not in self.VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        position = next((i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i]["tag"] == tag), None)
+        if position is None:
+            return
+        for entry in self.stack[position:]:
+            if not entry["capture"]:
+                continue
+            if entry["tag"] != tag:
+                raise ValueError(f"Unclosed <{entry['tag']}> before </{tag}>")
+            fragment = self.source[entry["start"]:self.source_offset()]
+            if entry["capture"] == "heading":
+                self.headings.append(fragment)
+            elif entry["capture"] == "body":
+                self.bodies.append(fragment)
+            else:
+                self.metadata.append((entry["capture"], plain(fragment)))
+        del self.stack[position:]
+
+    def metadata_values(self, previous):
+        if not self.has_metadata:
+            return previous
+        existing = {field["label"]: field["values"] for field in previous}
+        fields = []
+        label = None
+        for tag, text in self.metadata:
+            if tag == "dt":
+                label = text
+            elif label is not None:
+                # Preserve grouping when an original value itself has a semicolon.
+                values = existing.get(label)
+                if values is None or re.sub(r"\s+", " ", "; ".join(values)).strip() != text:
+                    values = [value.strip() for value in re.split(r";\s*", text) if value.strip()]
+                if fields and fields[-1]["label"] == label:
+                    fields[-1]["values"].extend(values)
+                else:
+                    fields.append({"label": label, "values": list(values)})
+        return fields
+
+
+def sync_content_from_html(output):
+    source = output / "data/content.json"
+    original = source.read_bytes()
+    pages = json.loads(original)
+    if not isinstance(pages, list):
+        raise ValueError("data/content.json must contain a list of page records")
+    root = output.resolve()
+    changed = 0
+    # Read and validate all pages before changing the JSON or any index file.
+    for i, page in enumerate(pages):
+        if not isinstance(page, dict) or not {"id", "type", "path"}.issubset(page) or not isinstance(page["path"], str):
+            raise ValueError(f"Page record {i + 1} needs an id, type, and string path")
+        path = (root / page["path"]).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"Page path is outside the site directory: {page['path']}")
+        try:
+            content = PageContent(path.read_bytes().decode("utf-8-sig"))
+        except (OSError, ValueError) as error:
+            raise ValueError(f"Cannot read {page['path']}: {error}") from error
+        updated = {**page, "title": plain(content.headings[0]), "title_html": content.headings[0],
+                   "html": content.bodies[0], "metadata": content.metadata_values(page.get("metadata", []))}
+        changed += updated != page
+        pages[i] = updated
+    raw = (json.dumps(pages, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if raw != original:
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=source.parent, suffix=".tmp", delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(raw)
+            temporary.replace(source)
+        finally:
+            if temporary is not None and temporary.exists():
+                temporary.unlink()
+    return pages, raw, {"source": "canonical HTML pages", "pages_read": len(pages), "pages_updated": changed}
 
 
 def normalize(text):
@@ -94,16 +225,14 @@ def make_suggestions(index):
 
 
 def build_search_index(output):
-    source = output / "data/content.json"
-    raw = source.read_bytes()
-    pages = json.loads(raw)
+    pages, raw, sync_report = sync_content_from_html(output)
     citations = {"citace", "ezdroje"}
     groups = {"core": [page for page in pages if page["type"] not in citations],
               "citations": [page for page in pages if page["type"] in citations]}
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     report = {"version": 2, "source": "data/content.json",
-              "source_sha256": hashlib.sha256(raw).hexdigest(), "indexes": {}}
+              "source_sha256": hashlib.sha256(raw).hexdigest(), "html_sync": sync_report, "indexes": {}}
     core = None
     for name, documents in groups.items():
         index = make_index(documents)
@@ -130,4 +259,8 @@ def build_search_index(output):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"
-    print(json.dumps(build_search_index(output.resolve()), ensure_ascii=False, indent=2))
+    try:
+        report = build_search_index(output.resolve())
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Cannot rebuild search: {error}") from None
+    print(json.dumps(report, ensure_ascii=False, indent=2))

@@ -23,6 +23,8 @@ All 976 published nodes use their current field revisions. Of the 673 book pages
 
 Python 3.10 or later is needed only for rebuilding, not for using the website.
 
+For routine HTML edits, use the [search update command](#search-index) below. The following full build is for reconstructing the website from the SQL dump.
+
 ```powershell
 python -m pip install -r requirements.txt
 python scripts/build.py
@@ -45,7 +47,7 @@ Search runs entirely in the browser. The index is generated ahead of time; no da
 
 Both search boxes offer chapter and word suggestions after two characters. Suggestions support Czech accent folding, mouse/touch selection, Up/Down, Enter, and Escape, with combobox/listbox semantics for assistive technology. Selecting a chapter opens it directly; selecting a word completes the query and searches. Enter without a selected suggestion runs the ordinary full-text search. The smaller `assets/search-suggestions.js` file loads only when suggestions are first needed and also works offline.
 
-The full build creates the indexes automatically. To rebuild **only the indexes** after editing `site/data/content.json`, run:
+After editing the existing HTML pages under `site/`, run this command from the project folder:
 
 ```powershell
 python scripts/build_search_index.py
@@ -57,7 +59,16 @@ Or supply a different site directory:
 python scripts/build_search_index.py path/to/site
 ```
 
-This separate command uses only the Python standard library and does not read the SQL dump or rebuild any HTML. Publish the regenerated `assets/search-index.js`, `assets/search-citations.js`, and `assets/search-suggestions.js` together with the site. `data/search-index-report.json` records coverage and the source checksum. If editing HTML directly, update its corresponding `html` field in `data/content.json` before rebuilding the index.
+The command performs both steps automatically:
+
+1. Read each canonical HTML page listed in `site/data/content.json` and update its JSON title (`<main>`'s `<h1>`), body (the contents of `<article class="prose">`), and displayed bibliographic metadata. Page IDs, paths, hierarchy, aliases, and metadata not rendered in HTML are retained. The surrounding menus, footer, and related-page navigation are excluded from the indexed text.
+2. Rebuild the grammar, citation, and autocomplete indexes from the synchronized JSON.
+
+You do **not** need to copy HTML edits into JSON manually. Keep the `<main>`, `<h1>`, and `<article class="prose">` structure when editing a page. An empty article is valid for a section heading. If a listed file is missing or these elements cannot be read, the command stops before replacing the JSON or indexes. For a newly added page, first add a record with its unique `id`, `type`, and `path` to `data/content.json`; existing page records need no manual updates.
+
+This command uses only the Python standard library and does not read the SQL dump or rewrite your HTML. Commit and push your edited HTML, updated `site/data/content.json`, regenerated `assets/search-index.js`, `assets/search-citations.js`, `assets/search-suggestions.js`, and `data/search-index-report.json` together to publish. The report records synchronization counts, index coverage, and the synchronized JSON checksum.
+
+The full `python scripts/build.py` command also creates the JSON and indexes, but it **regenerates the HTML from the original SQL dump**. Use `build_search_index.py` for routine indexing after manual HTML edits, so those edits are preserved. The combined printable page and contents/catalogue pages are separate HTML files; this search command does not regenerate them.
 
 The [search page](site/hledat.html) supports multiple words (all must match), Czech queries with or without accents, prefixes such as `podmet`, chapter numbers such as `8.33`, and exact phrases such as `"present perfect"`. Title and exact chapter matches rank first. The indexes load as local scripts, so search also works when opening the site directly with `file://`.
 
@@ -83,7 +94,7 @@ The deployment uses the checked-in generated website and does not need the datab
 python scripts/check_static_site.py site
 ```
 
-This standard-library check verifies local HTML/CSS references and anchors, required search assets, and the absence of SQL files in the publication directory.
+This standard-library check verifies local HTML/CSS references and anchors, required search assets, and the absence of SQL files in the publication directory. The workflow also runs `python -m unittest discover -s tests -v` to check the HTML-to-JSON/index update process.
 
 ## Recovery details
 
@@ -108,7 +119,7 @@ At the site's maintainer's request, the department attribution has been updated 
 | `brand/` | Supplied FF UK identity guides and original logo artwork |
 | `scripts/drupal_dump.py` | Non-executing MySQL INSERT reader |
 | `scripts/build.py` | Content extraction and HTML generation |
-| `scripts/build_search_index.py` | Standalone offline full-text index generator |
+| `scripts/build_search_index.py` | Sync canonical HTML to JSON, then rebuild search and autocomplete indexes |
 | `scripts/check_static_site.py` | Database-free checks used by GitHub Pages |
 | `scripts/validate.py` | Text fidelity, hierarchy, and link validation |
 | `scripts/browser_check.py` | Optional Playwright checks using installed Edge |

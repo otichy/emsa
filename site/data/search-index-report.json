@@ -1,13 +1,18 @@
 {
   "version": 2,
   "source": "data/content.json",
-  "source_sha256": "b35c90978542f6410e166e37524ae5dee0bbf67e0cbff7e9643d26d368534736",
+  "source_sha256": "9bdc236c448f4ebcd744f716ad8573776eeb69b7703f4e2ed85a2581df4d35d3",
+  "html_sync": {
+    "source": "canonical HTML pages",
+    "pages_read": 976,
+    "pages_updated": 0
+  },
   "indexes": {
     "core": {
       "path": "assets/search-index.js",
       "documents": 680,
       "terms": 33405,
-      "bytes": 3064980
+      "bytes": 3065024
     },
     "citations": {
       "path": "assets/search-citations.js",
