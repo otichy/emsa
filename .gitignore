@@ -1,0 +1,4 @@
+*.sql
+__pycache__/
+.reference/
+emsa-static.zip

@@ -1,0 +1,97 @@
+# Static Mluvnice angličtiny
+
+Open **[site/index.html](site/index.html)** in a browser. The generated website works directly from disk, including search, and can also be hosted by any static web server. It needs no Drupal, database, PHP, npm, or external services.
+
+**[emsa-static.zip](emsa-static.zip)** contains the ready-to-use website. Extract it and open `index.html`, or upload its contents to a static host.
+
+The main work is *Mluvnice současné angličtiny na pozadí češtiny*, Libuše Dušková and colleagues. The source is `emsa_backup_2026-12-14.sql`; the supplied [archived homepage](https://web.archive.org/web/20261105190726/https://mluvniceanglictiny.cz/) was used to check the original structure.
+
+## Contents
+
+- 664 grammar and reference pages, with their original hierarchy and numbering.
+- 9 exercise pages, including their instructions and examples.
+- 7 introductory, author, help, and project pages in Czech and English.
+- 294 citation records and 2 electronic-resource records, including available metadata, abstracts, bibliographies, and database text transcriptions.
+- Local chapter references, previous/next navigation, and related publication/exercise links.
+- Client-side full-text search using prebuilt indexes, with Czech accent folding, word prefixes, exact quoted phrases, and highlighted matches.
+- A [single-page grammar](site/cela-mluvnice.html) for reading, searching with Ctrl+F, and printing.
+- Normalized public content in [content.json](site/data/content.json), plus extraction and validation reports in `site/data/`.
+
+All 976 published nodes use their current field revisions. Of the 673 book pages, 636 have body text; the other 37 are section headings with child pages. Existing numbered aliases and `/node/ID/` routes have HTML landing pages. Links explicitly include `index.html` so they also work with `file://` and when hosted under a subdirectory.
+
+## Build and preview
+
+Python 3.10 or later is needed only for rebuilding, not for using the website.
+
+```powershell
+python -m pip install -r requirements.txt
+python scripts/build.py
+python scripts/validate.py
+python -m http.server 8765 --bind 127.0.0.1 --directory site
+```
+
+Then open <http://127.0.0.1:8765/>. Stop the preview server with Ctrl+C.
+
+The scripts also accept explicit source and output paths:
+
+```powershell
+python scripts/build.py path/to/dump.sql path/to/output
+python scripts/validate.py path/to/dump.sql path/to/output
+```
+
+## Search index
+
+Search runs entirely in the browser. The index is generated ahead of time; no database or search server is used at runtime. The grammar index is loaded on the search page, and the citation index is loaded only when searching citations or all content. Normal chapter pages load neither index.
+
+The full build creates the indexes automatically. To rebuild **only the indexes** after editing `site/data/content.json`, run:
+
+```powershell
+python scripts/build_search_index.py
+```
+
+Or supply a different site directory:
+
+```powershell
+python scripts/build_search_index.py path/to/site
+```
+
+This separate command uses only the Python standard library and does not read the SQL dump or rebuild any HTML. Publish the regenerated `assets/search-index.js` and `assets/search-citations.js` together with the site. `data/search-index-report.json` records coverage and the source checksum. If editing HTML directly, update its corresponding `html` field in `data/content.json` before rebuilding the index.
+
+The [search page](site/hledat.html) supports multiple words (all must match), Czech queries with or without accents, prefixes such as `podmet`, chapter numbers such as `8.33`, and exact phrases such as `"present perfect"`. Title and exact chapter matches rank first. The indexes load as local scripts, so search also works when opening the site directly with `file://`.
+
+## Visual identity
+
+The design follows the supplied [FF UK colour guide](brand/JVS%20FF%20UK_barvy.pdf) and [typography guide](brand/JVS%20FF%20UK_pismo.pdf), with the university and faculty websites as layout references. It uses cardinal red `#D22D40`, royal blue `#003657`, and the permitted blue/red tints. The faculty's original colour and inverse PNG logos are copied unchanged from `brand/` to `site/assets/brand/`, including their protective space and aspect ratios.
+
+The masthead, navy navigation, red actions, faculty footer, and sans-serif typography apply across every page, including search and the printable edition. Content and reading order are unchanged. All branding assets are local, so the website remains usable offline.
+
+Silka Regular and Regular Italic are self-hosted from the supplied webfont package, in WOFF2 with WOFF fallbacks. They load locally through `@font-face`, including when the site is opened directly from disk; `font-display: swap` keeps text visible while they load. The accompanying webfont licence is copied to `site/assets/fonts/`. Arial remains the fallback for unavailable glyphs or blocked font downloads. The supplied package contains no bold face, so browsers synthesize bold headings and emphasis; an actual Silka Bold webfont can replace this later. No additional logo format is required. Larken appears only in the supplied logo artwork, as required by the guide.
+
+To deploy, upload the **contents of `site/`** to the static host. The generated site is self-contained; the SQL dump and Python scripts are not part of the deployed website. It can be served from a subdirectory without configuration.
+
+## Recovery details
+
+The SQL is parsed as data rather than executed or imported. The extractor reads current published content, book/menu structure, aliases, taxonomy labels, and attachment metadata. It excludes accounts, credentials, sessions, logs, caches, revision history, and unrelated databases included in the full dump.
+
+Original text, tables, italics, notes, phonetic characters, and author attribution are retained. The validator compares the complete visible text of every book page and every section of the combined edition against the original current body fields. It also checks local file links, anchors, duplicate IDs, node coverage, and reading order. Browser checks cover desktop/mobile layouts, search, catalogue filtering, and offline navigation.
+
+Seven unrelated advertising links injected into the original homepage were removed. The original Flash wrappers were removed while retaining the surrounding text. The supplemental text in chapter 8.44.3 is shown directly. Duplicate anchor IDs are disambiguated, missing lettered subsection anchors are restored, clear destination typos/ranges are repaired, and mistakenly linked times are unlinked. These changes do not alter the wording of the grammar. Detailed adjustments are recorded in [extraction-report.json](site/data/extraction-report.json).
+
+The dump contains no actual image, PDF, or audio files. Decorative images and Flash players are omitted, and citation pages identify missing attachments by filename. Database text transcriptions are preserved where available; they may contain errors from PDF extraction. Original external links are retained but are not downloaded or guaranteed to work. Ambiguous source references are documented in the reports rather than guessed. The original help/project pages describe the former website.
+
+The original publication's permissions and authorship are retained; this reconstruction grants no new licence to its texts.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `site/` | Ready-to-use static website |
+| `static/` | CSS and browser JavaScript sources |
+| `brand/` | Supplied FF UK identity guides and original logo artwork |
+| `scripts/drupal_dump.py` | Non-executing MySQL INSERT reader |
+| `scripts/build.py` | Content extraction and HTML generation |
+| `scripts/build_search_index.py` | Standalone offline full-text index generator |
+| `scripts/validate.py` | Text fidelity, hierarchy, and link validation |
+| `scripts/browser_check.py` | Optional Playwright checks using installed Edge |
+
+The optional browser check requires `playwright` and a preview server on port 8765. It writes screenshots to `.reference/` and its result to `site/data/browser-report.json`.

@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "source": "data/content.json",
+  "source_sha256": "463067d4249ea831f146519f24966c8be9b648d44e0013bdac896135f3a4402b",
+  "indexes": {
+    "core": {
+      "path": "assets/search-index.js",
+      "documents": 680,
+      "terms": 33406,
+      "bytes": 3065037
+    },
+    "citations": {
+      "path": "assets/search-citations.js",
+      "documents": 296,
+      "terms": 58473,
+      "bytes": 8403995
+    }
+  }
+}

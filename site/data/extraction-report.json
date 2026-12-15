@@ -1,0 +1,1303 @@
+{
+  "source": "emsa_backup_2026-12-14.sql",
+  "source_sha256": "208177a9f0aaad706603a270314e0d8a900900c5c618f9ea16ffd59b8b61da47",
+  "published_nodes": 976,
+  "node_types": {
+    "book": 673,
+    "page": 7,
+    "citace": 294,
+    "ezdroje": 2
+  },
+  "book_pages": 673,
+  "grammar_pages": 664,
+  "exercise_pages": 9,
+  "book_pages_with_body": 636,
+  "book_sections_without_body": [
+    {
+      "id": 409,
+      "title": "3.11 Prostředky vyjadřování plurálu",
+      "children": 2
+    },
+    {
+      "id": 411,
+      "title": "3.11.2 Neproduktivní způsoby tvoření plurálu",
+      "children": 7
+    },
+    {
+      "id": 449,
+      "title": "3.32.3 Singulativní reference neurčitá",
+      "children": 2
+    },
+    {
+      "id": 483,
+      "title": "4.1 Zájmena osobní",
+      "children": 5
+    },
+    {
+      "id": 498,
+      "title": "4.6 Zájmena vztažná",
+      "children": 2
+    },
+    {
+      "id": 499,
+      "title": "4.61 Zájmena vztažná uvozující vztažné věty adjektivní",
+      "children": 3
+    },
+    {
+      "id": 527,
+      "title": "6 Adjektivum",
+      "children": 8
+    },
+    {
+      "id": 561,
+      "title": "8.31 Be",
+      "children": 2
+    },
+    {
+      "id": 564,
+      "title": "8.32 Have",
+      "children": 2
+    },
+    {
+      "id": 575,
+      "title": "8.44.1 Can, could, be able to",
+      "children": 2
+    },
+    {
+      "id": 578,
+      "title": "8.44.2 May, might, be allowed to",
+      "children": 3
+    },
+    {
+      "id": 603,
+      "title": "8.62 Slovesa plnovýznamová",
+      "children": 5
+    },
+    {
+      "id": 609,
+      "title": "8.7 Sémantická klasifikace sloves",
+      "children": 2
+    },
+    {
+      "id": 625,
+      "title": "8.84 Slovesný rod (genus verbi)",
+      "children": 2
+    },
+    {
+      "id": 639,
+      "title": "9 Předložky",
+      "children": 3
+    },
+    {
+      "id": 648,
+      "title": "9.3 Významová stránka předložek",
+      "children": 4
+    },
+    {
+      "id": 37,
+      "title": "12.21 Větné typy se slovesem sponovým",
+      "children": 5
+    },
+    {
+      "id": 46,
+      "title": "12.22 Větné typy se slovesem plnovýznamovým v činném rodě",
+      "children": 3
+    },
+    {
+      "id": 47,
+      "title": "12.22.1 Větné typy se slovesem intranzitivním",
+      "children": 2
+    },
+    {
+      "id": 71,
+      "title": "12.31 Jednočlenné věty slovesné s verbálním přísudkem",
+      "children": 2
+    },
+    {
+      "id": 77,
+      "title": "12.31.2 Jednočlenné věty s reflexivním tvarem slovesným",
+      "children": 2
+    },
+    {
+      "id": 86,
+      "title": "12.32.6 Modální typy jednočlenných vět verbonominálních",
+      "children": 2
+    },
+    {
+      "id": 90,
+      "title": "12.41 Jednočlenná věta neslovesná v jazyce mluveném",
+      "children": 9
+    },
+    {
+      "id": 102,
+      "title": "13 Větné členy",
+      "children": 8
+    },
+    {
+      "id": 106,
+      "title": "13.13 Realizace podmětu",
+      "children": 4
+    },
+    {
+      "id": 112,
+      "title": "13.15 Funkce podmětu na rovině aktuálního členění větného",
+      "children": 3
+    },
+    {
+      "id": 123,
+      "title": "13.22.1 Přísudek verbální",
+      "children": 2
+    },
+    {
+      "id": 127,
+      "title": "13.23.1 Verbonominální predikace s be",
+      "children": 4
+    },
+    {
+      "id": 132,
+      "title": "13.23.2 Jiná slovesa sponová",
+      "children": 2
+    },
+    {
+      "id": 136,
+      "title": "13.25 Predikační proformy a elipsa v rámci predikátu",
+      "children": 2
+    },
+    {
+      "id": 151,
+      "title": "13.31.3 Realizace přímého předmětu",
+      "children": 5
+    },
+    {
+      "id": 168,
+      "title": "13.41.2 Sémantické třídy příslovečného určení",
+      "children": 7
+    },
+    {
+      "id": 183,
+      "title": "13.5 Přívlastek (atribut)",
+      "children": 2
+    },
+    {
+      "id": 219,
+      "title": "13.72 Doplněk předmětu",
+      "children": 3
+    },
+    {
+      "id": 265,
+      "title": "15.11 Infinitiv ve funkci podmětu",
+      "children": 6
+    },
+    {
+      "id": 307,
+      "title": "15.23 Gerundium jako součást slovesné a adjektivní rekce",
+      "children": 2
+    },
+    {
+      "id": 364,
+      "title": "16.23.4 Souvětí příčinné povahy",
+      "children": 4
+    }
+  ],
+  "cleanups": {
+    "missing_subsection_anchors_restored": 38,
+    "duplicate_anchor_ids_disambiguated": 21,
+    "embed_removed": 5,
+    "injected_advertising_links_removed": 7
+  },
+  "link_repairs": [
+    {
+      "node": 32,
+      "original": "/16.22.21f.",
+      "destination": "16.22.21#f",
+      "occurrences": 1
+    },
+    {
+      "node": 49,
+      "original": "/3.15",
+      "destination": "removed false automatic link",
+      "occurrences": 4
+    },
+    {
+      "node": 100,
+      "original": "/3.15",
+      "destination": "removed false automatic link",
+      "occurrences": 2
+    },
+    {
+      "node": 109,
+      "original": "/12.21.4e.",
+      "destination": "12.21.4#e",
+      "occurrences": 1
+    },
+    {
+      "node": 109,
+      "original": "/16.22.21b.",
+      "destination": "16.22.21#b",
+      "occurrences": 1
+    },
+    {
+      "node": 117,
+      "original": "/15.1–3",
+      "destination": "15.1",
+      "occurrences": 1
+    },
+    {
+      "node": 125,
+      "original": "/8.51.1–3",
+      "destination": "8.51.1",
+      "occurrences": 1
+    },
+    {
+      "node": 153,
+      "original": "/4.5–6",
+      "destination": "4.5",
+      "occurrences": 1
+    },
+    {
+      "node": 167,
+      "original": "/13.31.14–15",
+      "destination": "13.31.14",
+      "occurrences": 1
+    },
+    {
+      "node": 169,
+      "original": "/7.5–7",
+      "destination": "7.5",
+      "occurrences": 1
+    },
+    {
+      "node": 170,
+      "original": "/12.12.1c.",
+      "destination": "12.12.1#c",
+      "occurrences": 1
+    },
+    {
+      "node": 181,
+      "original": "/12.12#j",
+      "destination": "12.12.1#j",
+      "occurrences": 1
+    },
+    {
+      "node": 210,
+      "original": "/4.71.2–4",
+      "destination": "4.71.2",
+      "occurrences": 1
+    },
+    {
+      "node": 233,
+      "original": "/12.12.1h.",
+      "destination": "12.12.1#h",
+      "occurrences": 1
+    },
+    {
+      "node": 237,
+      "original": "/8.15",
+      "destination": "removed false automatic link",
+      "occurrences": 1
+    },
+    {
+      "node": 245,
+      "original": "/14.36.l–2",
+      "destination": "14.36.1",
+      "occurrences": 1
+    },
+    {
+      "node": 247,
+      "original": "/14.36.1–2",
+      "destination": "14.36.1",
+      "occurrences": 1
+    },
+    {
+      "node": 247,
+      "original": "/3.32.22–3",
+      "destination": "3.32.22",
+      "occurrences": 1
+    },
+    {
+      "node": 283,
+      "original": "/15.13.21–2",
+      "destination": "15.13.21",
+      "occurrences": 1
+    },
+    {
+      "node": 287,
+      "original": "/13.23.11a.",
+      "destination": "13.23.11#a",
+      "occurrences": 1
+    },
+    {
+      "node": 297,
+      "original": "/10.30",
+      "destination": "removed false automatic link",
+      "occurrences": 1
+    },
+    {
+      "node": 297,
+      "original": "/15.11.2–3",
+      "destination": "15.11.2",
+      "occurrences": 1
+    },
+    {
+      "node": 302,
+      "original": "/10.30",
+      "destination": "removed false automatic link",
+      "occurrences": 1
+    },
+    {
+      "node": 305,
+      "original": "/12.31.21c.",
+      "destination": "12.31.21#c",
+      "occurrences": 1
+    },
+    {
+      "node": 324,
+      "original": "/8.05",
+      "destination": "removed false automatic link",
+      "occurrences": 2
+    },
+    {
+      "node": 338,
+      "original": "/16.21.11–12",
+      "destination": "16.21.11",
+      "occurrences": 1
+    },
+    {
+      "node": 344,
+      "original": "/12.12.lj",
+      "destination": "12.12.1#j",
+      "occurrences": 1
+    },
+    {
+      "node": 352,
+      "original": "/8.82.21c.",
+      "destination": "8.82.21#c",
+      "occurrences": 1
+    },
+    {
+      "node": 356,
+      "original": "/8.48",
+      "destination": "removed false automatic link",
+      "occurrences": 2
+    },
+    {
+      "node": 438,
+      "original": "/3.32.21.22",
+      "destination": "3.32.21",
+      "occurrences": 1
+    },
+    {
+      "node": 473,
+      "original": "/3.51.2b.",
+      "destination": "3.51.2#b",
+      "occurrences": 1
+    },
+    {
+      "node": 503,
+      "original": "/16.23.44b.",
+      "destination": "16.23.44#b",
+      "occurrences": 1
+    },
+    {
+      "node": 522,
+      "original": "/13.41.26b.",
+      "destination": "13.41.26#b",
+      "occurrences": 1
+    },
+    {
+      "node": 541,
+      "original": "/16.23.31b.",
+      "destination": "16.23.31#b",
+      "occurrences": 1
+    },
+    {
+      "node": 613,
+      "original": "/8.882.1",
+      "destination": "8.82.1",
+      "occurrences": 1
+    },
+    {
+      "node": 617,
+      "original": "/13.41.22b.",
+      "destination": "13.41.22#b",
+      "occurrences": 1
+    },
+    {
+      "node": 618,
+      "original": "/2.os.",
+      "destination": "removed false automatic link",
+      "occurrences": 1
+    },
+    {
+      "node": 618,
+      "original": "/8.22.21#a",
+      "destination": "8.82.21#a",
+      "occurrences": 1
+    },
+    {
+      "node": 698,
+      "original": "/en/authors",
+      "destination": "authors",
+      "occurrences": 1
+    },
+    {
+      "node": 698,
+      "original": "/en/project",
+      "destination": "project",
+      "occurrences": 1
+    }
+  ],
+  "missing_assets": [
+    {
+      "node": 376,
+      "reference": "/sites/default/files/ld.jpg",
+      "occurrences": 1
+    },
+    {
+      "node": 387,
+      "reference": "http://img.tfd.com/m/sound.swf",
+      "occurrences": 5
+    },
+    {
+      "node": 438,
+      "reference": "http://emsa.ff.cuni.cz/sites/default/files/oed.jpg",
+      "occurrences": 2
+    },
+    {
+      "node": 497,
+      "reference": "http://emsa.ff.cuni.cz/sites/default/files/oed.jpg",
+      "occurrences": 1
+    },
+    {
+      "node": 543,
+      "reference": "http://emsa.ff.cuni.cz/sites/default/files/oed.jpg",
+      "occurrences": 3
+    },
+    {
+      "node": 702,
+      "reference": "private://Klegr-Sadness_smutek_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 703,
+      "reference": "private://Mala-Czech_Negative_Polar_Questions_in_Corpus.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 704,
+      "reference": "private://Saldova-Distribution_of_Finite_and_Participial_Postmodifiers.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 705,
+      "reference": "private://Saldova-Presupposition_in_Postmodifying_Participles.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 706,
+      "reference": "private://Semantic Roles of  Reason Clauses Introduced by the Central Conjunctions Because, Since, As and For_Brůhová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 707,
+      "reference": "private://Saldova - Cohesive Devices in Newswriting.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 708,
+      "reference": "private://Klegr, Saldova - Kolokacni faux amis.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 709,
+      "reference": "private://Mala - Abbreviated Adverbial Temporal Clauses.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 710,
+      "reference": "private://Mala - With and Without Absolutes.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 711,
+      "reference": "private://Mala - Remarks on Participial Adverbial Clauses.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 712,
+      "reference": "private://Copular clauses_Mala.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 713,
+      "reference": "private://Copular Verbs Sound and Look_Mala.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 714,
+      "reference": "private://Cermak-Klegr_Modality in Czech and English.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 716,
+      "reference": "private://Prague Linguistic Circle- A Centenary of the First Successors of its Founders_Brůhová_Srchová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 717,
+      "reference": "private://The Position of Reason Clauses_Brůhová_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 721,
+      "reference": "private://Duskova-Constancy_of_syntactic_function_across_languages_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 722,
+      "reference": "private://The case of Old English N-stems masculine derivates_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 723,
+      "reference": "private://Irregular Sentences in Colloquial English_Malá_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 724,
+      "reference": "private://Newspaper Headlines and Colloquial English-Anything in Common_Malá_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 727,
+      "reference": "private://Aelfric's Homilies and incipient typological change in the 12th century English word-formation_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 728,
+      "reference": "private://Dušková_Syntactic Constancy of Adverbials between English and Czech.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 729,
+      "reference": "private://Duskova_A Sideview of Syntactic Constancy of Adverbials between English and Czech.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 730,
+      "reference": "private://Duskova_Syntactic Constancy of the Subject Complement. Part 1, A Comparison between Czech and English_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 731,
+      "reference": "private://Duskova_Syntactic Constancy of the Subject Complement. Part 2, A Comparison between English and Czech.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 732,
+      "reference": "private://Duskova_Syntactic constancy of the verb between English and Czech_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 733,
+      "reference": "private://Duskova_Noun modification in English and Czech a contrastive view_1.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 734,
+      "reference": "private://Duskova_From the Heritage of Vilém Mathesius and Jan Firbas Syntax in the Service of FSP.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 735,
+      "reference": "private://Duskova_Basic Distribution of Communicative Dynamism vs. Nonlinear Indication of FSP.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 736,
+      "reference": "private://The Subject in Participial Adverbial Clauses_Malá_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 737,
+      "reference": "private://Notes on Obscured Compounds in Old English_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 738,
+      "reference": "private://Onomasiological Cycle-Up the Down Staircase_Čermák_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 739,
+      "reference": "private://Binominals in an Historical English Literary Perspective-Shakespeare_Čermák_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 740,
+      "reference": "private://A typological Note_Cermak.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 742,
+      "reference": "private://Discourse-pragmatic Functions of Participial Clauses in Preverbal Position_Šaldová_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 744,
+      "reference": "private://Synonymy vs. Differentiation of Variant Syntactic Realizations of FSP Functions_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 745,
+      "reference": "private://Syntactic Forms of the Presentation Scale and their Differentiation_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 746,
+      "reference": "private://Systemic Possibilities of Variable Word Order and their Realization in Text_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 747,
+      "reference": "private://A Note on a Potential Textual Feature of Putative should_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 748,
+      "reference": "private://On Bohumil Trnka’s Concept of Neutralization and its Nature on the Higher Language Levels_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 749,
+      "reference": "private://Expressing indefiniteness in English_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 750,
+      "reference": "private://Theme Movement in Academic Discourse_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 751,
+      "reference": "private://Klegr-Cermak_Neologisms.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 752,
+      "reference": "http://covers.ebrary.com/covers/10197228.gif",
+      "occurrences": 1
+    },
+    {
+      "node": 753,
+      "reference": "http://covers.ebrary.com/covers/10120304.gif",
+      "occurrences": 1
+    },
+    {
+      "node": 754,
+      "reference": "private://Srovnání (přípustkově) odporovacích konektorů v angličtině a češtině na materiálu paralelního korpusu_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 755,
+      "reference": "private://Semantic Roles of Adverbial Participial Clauses.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 756,
+      "reference": "private://Professor Josef Hladký as He Will Be Remembered.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 757,
+      "reference": "private://Corruption Redux_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 758,
+      "reference": "private://English Declarative Yes-No Questions as Seen Through Their Czech Counterparts_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 759,
+      "reference": "private://Irregularities of Sentence Structure in Contemporary Colloquial English_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 760,
+      "reference": "private://Prepositions or Conjunctions-after, before, since, till, until_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 761,
+      "reference": "private://Syntactic Construction, Information Structure and Textual Role. An Interface View of the Cleft Sentence_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 762,
+      "reference": "private://A Textual View of Noun Modification_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 763,
+      "reference": "private://Textual Links as Indicators of Different Functional Styles_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 764,
+      "reference": "private://Noun Modification in Fiction and Academic Prose_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 765,
+      "reference": "private://In Memory of Professor Jiri Nosek_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 766,
+      "reference": "private://Alena Simeckova´s Birthday_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 767,
+      "reference": "private://Aleš Klégr-English Complex prepositions of the type in spite of and analogous sequences_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 769,
+      "reference": "private://Coordination as a factor of article usage_Duskova_Klegr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 770,
+      "reference": "private://A Prow in Foam-The Old English Bahuvrihi Compound As a Poetic Device_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 771,
+      "reference": "private://Comparing Collocations Across Languages- An English-Czech Sample_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 772,
+      "reference": "private://Complex-transitive Verbs with Adjectival Object Complement-Sample Analysis_Klégr_Šaldová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 776,
+      "reference": "private://Vztah mezi sémantikou a akutálním členěním z pohledu anglistických členů Pražského lingvistického kroužku_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 777,
+      "reference": "private://Rozvíjení tématu v akademickém a narativním textu_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 778,
+      "reference": "private://A Pragian View of Professor Josef Hladký´s Work_Duskova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 781,
+      "reference": "private://A Diachronic Perspective on Old English Deadjectival Noun Ending in -thorn(U) nebo -t(U)_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 782,
+      "reference": "private://Plurality and Diversity in English Studies(Linguistics, Introduction)_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 783,
+      "reference": "private://Život a dílo Viléma Mathesia_Dušková_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 784,
+      "reference": "private://An Anglo-saxon Dictionary and a Morphological Analyzer of Old English_Tichý_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 785,
+      "reference": "private://Matuchova 2008.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 786,
+      "reference": "private://Matuchova 2009a.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 789,
+      "reference": "private://Existential there-construction as a Means of Presentation in Narrative(A Corpus-based Syntacti-Semantic Analysis)_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 790,
+      "reference": "private://On Some FSP Aspects of the Internet Chat(With Special Regard to Presentation Scale Sentences)_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 791,
+      "reference": "private://THE CONCEPT OF THE DYNAMIC SEMANTIC SCALES IN THE THEORY OF FSP REVISITED_Adam-Kalischova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 792,
+      "reference": "private://A bee buzzed across their path - Semantic Affinity as a Formative Force in Presentation Scale Sentences_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 794,
+      "reference": "private://A Functional Characterology of the English Transitional Pr-Verbs-Presentation or Appearance on the Scene Revisited_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 796,
+      "reference": "private://ON SOME SPECIFIC FSP FEATURES OF PRESENTATION SCALE SENTENCES IN THE GOSPEL OF LUKE_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 797,
+      "reference": "private://Towards a Syntactic-Semantic Typology of Presentation Scale Sentences in Fiction Narratives_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 813,
+      "reference": "private://Anglické nepředložkové ekvivalenty českých předložek_Klégr_Malá_Šaldová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 815,
+      "reference": "private://Dynamic and Static Semantics of the English Verb in Motion Events An Attempt at an Integrated Approach_Adam_Kudrnáčová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 818,
+      "reference": "private://ON SOME SPECIAL FSP ASPECTS WITHIN THE NEW TESTAMENT PARABLES (WITH REGARD TO LUKE 158-10)_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 819,
+      "reference": "private://SOME NOTES ON THE INTERFACE OF COMMUNICATIVE DYNAMISM AND PROSODIC PROMINENCE AS CONSTITUENTS OF AUCTORIAL COMMUNICATIVE STRATEGY_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 821,
+      "reference": "private://Structural Dichotomy in the Theory of FSP_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 822,
+      "reference": "private://A FUNCTIONAL ANALYSIS OF THE NEW TESTAMENT DIALOGUES IDEOLOGY IN LIGHT OF FUNCTIONAL SENTENCE PERSPECTIVE_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 824,
+      "reference": "private://FSP AND COHESION-COHESIVE RELATIONS WITHIN AN FSP ANALYSIS OF A THEOLOGICAL TEXT_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 830,
+      "reference": "private://Interpretative Potentiality as a Natural Phenomenon within the Theory of FSP_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 833,
+      "reference": "private://SECONDARY RELIGIOUS DISCOURSE SERMON AS A DISTRIBUTIONAL MACROFIELD_Adam.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 834,
+      "reference": "private://Absolutes_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 835,
+      "reference": "private://Contrastive Markers and Dialogicality_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 836,
+      "reference": "private://English Equivalents of the Czech preposition v,ve from the view of the open-choice principle and the idiom principle_Klégr_Malá_Šaldová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 837,
+      "reference": "private://In Memory of Iris Urwin Lewit_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 838,
+      "reference": "private://Professor Aleš Klégr Sexagenarian_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 839,
+      "reference": "private://Introduction_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 840,
+      "reference": "private://Libuše Dušková, or so much to do_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 841,
+      "reference": "private://Rogetův Thesaurus a onomaziologická lexikografie_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 842,
+      "reference": "private://Introduction-The Tongue Is an Eye_Klégr_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 845,
+      "reference": "private://Eva Skálová-Praktický anglicko-český a česko-anglický slovník pro podnikání a veřejnou správu_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 869,
+      "reference": "private://on_principles_kudrnacova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 871,
+      "reference": "private://concept_kudrnacova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 872,
+      "reference": "private://Kudrnáčová (č.5).pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 873,
+      "reference": "private://Kudrnáčová (č. 6).pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 874,
+      "reference": "private://Kudrnáčová (č. 7).pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 878,
+      "reference": "private://The Use of Articles in Academic Writing_Šimůnková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 886,
+      "reference": "private://English Complex Prepositions of the Prepositonal Phrase Type_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 887,
+      "reference": "private://Noun Phrases with So-adj Predeterminers-So a Complicated Matter_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 888,
+      "reference": "private://Minulost, přítomnost a budoucnost česko-anglických slovníků_Klégr_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 889,
+      "reference": "private://Hoffman Sebastian, Grammaticalization and English Complex Prepositions. A Corpus-Based Study_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 890,
+      "reference": "private://Gutta Cavat Lapidem- Oxford Essential English Dictionary (OEED) for elementary and pre-intermediate learners of English_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 891,
+      "reference": "private://English Equivalents of the Most Frequent Czech Prepositions- A Contrastive Corpus-Based Study_Klégr_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 892,
+      "reference": "private://Branami snů_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 893,
+      "reference": "private://Mezi Bathem a Durhamem_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 894,
+      "reference": "private://Konstantnost syntaktické funkce mezi jazyky.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 895,
+      "reference": "private://Foreword Patterns_Klégr_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 896,
+      "reference": "private://František Čermák- Frazeologie a idiomatika česká a obecná_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 897,
+      "reference": "private://Let all things be done decently and in order_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 906,
+      "reference": "private://SCHNEIDER`S PSYCHOLOGY OF STEREOTYPING AS A HELPING TOOL IN FULFILLING SOME OF THE OBJECTIVES OF THE FRAMEWORK EDUCATION PROGRAMME.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 931,
+      "reference": "private://Modifikovaná substantivní fráze jako komponent textové výstavby v angličtině a češtině_Dušková.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 933,
+      "reference": "private://Vyjadřování interpersonální funkce v českých a anglických odborných textech. Kontrastivní studie_Sudková_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 936,
+      "reference": "private://Renata Povolná-Interactive Discourse Markers in Spoken English_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 938,
+      "reference": "private://Anglista Miroslav Renský - Střípky vzpomínek_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 939,
+      "reference": "private://Profesor Aleš Klégr-The Practical Linguist_Saldova, Mala.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 942,
+      "reference": "private://Vytýkací konstrukce v angličtině a v norštině. Kontrastivní studie.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 945,
+      "reference": "private://The Czech Conditional by and its Correlates in English_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 946,
+      "reference": "private://TheoriesAndPractices2011_Urbanova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 947,
+      "reference": "private://Direct and Free Direct Forms of Representation in the Discourse of Newspaper Reports_Urbanova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 948,
+      "reference": "private://Faithfulness,Verbatim Reproduction in Direct Reported Forms an Overview_Urbanova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 949,
+      "reference": "private://The Function of Reported Language_Urbanova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 950,
+      "reference": "private://Wellingtons, or Elliptic Shortening_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 951,
+      "reference": "private://Životní jubileum profesorky Libuše Duškové_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 952,
+      "reference": "private://English equivalents of Czech names of institutions.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 953,
+      "reference": "private://Vogel12.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 954,
+      "reference": "private://Turning Roget's Thesaurus into a Czech Thesaurus_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 955,
+      "reference": "private://The Fifth Element. A Remark on the FSP Factors_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 957,
+      "reference": "private://Slovník české frazeologie a idiomatiky I-IV_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 958,
+      "reference": "private://Lexical cohesive ties in scientific discussion forums.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 959,
+      "reference": "private://Josef Fronek_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 962,
+      "reference": "private://Ludmila Urbanová- On Expressing Meaning in English Conversation. Semantic Indeterminacy_Klégr_Šaldová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 964,
+      "reference": "private://Vogel Radek The syntactico-semantic properties of business verbs.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 968,
+      "reference": "private://Lexical cohesion in popular vs theoretical scientific texts_Vogel.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 969,
+      "reference": "private://Radek Vogel - Sentence linkers in essays by native and non-native writers.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 971,
+      "reference": "private://On the Content Aspect of Textual Themes_Pípalová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 972,
+      "reference": "private://Anglick odstavcové skupiny s úzkým tématem_Pípalová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 973,
+      "reference": "private://On Paragraph Groups with a Narrow Theme in Contemporary English_Pípalová.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 974,
+      "reference": "private://Kalevala a Béowulf- poznámky k morfologii (hrdinského) eposu_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 975,
+      "reference": "private://Libuše Dušková, or Living to the Letter_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 976,
+      "reference": "private://Zápas o světlo- poznámky k pojetí prostoru v epice Anglosasů_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 978,
+      "reference": "private://Notes on Consonant Groups in Late Old English_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 979,
+      "reference": "private://Zpívej mi stvoření!-inspirační zdroje peozie Anglosasů_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 980,
+      "reference": "private://Osvobozený sen pozdního středověku - případ opeřeného spáče_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 981,
+      "reference": "private://Pavel Trost a jeho celostní filologie_Čermák.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 982,
+      "reference": "private://Introduction-...for thy speech bewrayeth thee_Klégr.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 983,
+      "reference": "private://Naděžda Kudrnáčová- Directed Motion at the Syntx-Semantics Interface_Klégr_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 985,
+      "reference": "private://Renata Povolná- Interactive Discourse Markers in Spoken English. Recenze_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 986,
+      "reference": "private://Profesor Aleš Klégr - The Practical Linguist_Šaldová_Malá.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 987,
+      "reference": "private://Framing Direct Speech- Reporting Clauses in a Contrastive Study_Pipalova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 989,
+      "reference": "private://On Narrow and Broad P-theme Paragraphs.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 990,
+      "reference": "private://Exploring Paragraphs from the Outside_Pipalova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 991,
+      "reference": "private://Approaches to the Textual Theme_Pipalova.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 993,
+      "reference": "private://Assessment Approaches to Teaching Mathematics in English as a Foreign Language_0.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 994,
+      "reference": "private://Assessment Instruments for Classes Integrating Mathematics and Foreign Language Teaching.pdf",
+      "occurrences": 1
+    },
+    {
+      "node": 996,
+      "reference": "private://Linguistic Aspects of Intercultural Communication-Czech and English Compared_Smolka.pdf",
+      "occurrences": 1
+    }
+  ],
+  "unresolved_original_links": [
+    {
+      "node": 134,
+      "url": "/13.23.d",
+      "occurrences": 1
+    },
+    {
+      "node": 581,
+      "url": "/12.14.2",
+      "occurrences": 1
+    }
+  ],
+  "preserved_aliases": 678,
+  "notes": [
+    "Only current published node data was exported; no users, credentials, sessions, logs, or unrelated databases.",
+    "The dump contains attachment metadata, not attachment bytes.",
+    "Seven unrelated advertising links were removed from node 697.",
+    "Empty book sections retain their headings and child navigation.",
+    "Unresolved original internal links point to the historical site and are listed here.",
+    "Citation full texts are database transcriptions, not reconstructed PDFs."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Desktop home page: full 673-page contents; no advertising",
+    "Self-hosted Silka: regular and italic webfonts load; chapter italics render using the custom font",
+    "Chapter: original formatting, supplemental text, chapter navigation",
+    "Search: Czech accents, highlighted results, chapter-number ranking and navigation",
+    "Prebuilt word index: body-only exact phrases, Czech accent equivalence, AND/prefix queries, zero results and pagination",
+    "Citation index: loaded only on demand; full-text phrase lookup; download failure and retry",
+    "Citation catalogue: all 296 records; author filter works",
+    "Mobile: collapsed navigation; no horizontal page overflow on home, chapter, table and search pages",
+    "FF UK branding: original colour/inverse logos load, proportions are preserved, header/navigation/footer fit 320–1440 px",
+    "Offline file://: local scripts, search submission and chapter navigation work"
+  ],
+  "javascript_errors": []
+}
