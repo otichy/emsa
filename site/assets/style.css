@@ -153,6 +153,13 @@ aside { padding: 2.6rem 1.8rem; border-right: 1px solid var(--line); background:
 .prose .supplement { margin: 1.8rem 0; padding: 1rem 1.3rem; border: 1px solid var(--line); border-top: 3px solid var(--navy); background: var(--surface-subtle); }
 .supplement > .title { margin-bottom: 1rem; color: var(--navy); font-weight: 700; }
 .prose hr { margin: 1.5rem 0; border: 0; border-top: 1px solid var(--line); }
+.prose table.author-profiles { display: table; width: 100%; table-layout: fixed; }
+.prose table.author-profiles td { padding: 0; border: 0; }
+.prose table.author-profiles td.author-bio { padding-right: 1.75rem; }
+.prose table.author-profiles td.author-portrait-cell { width: 220px; }
+.author-portrait { margin: 0 0 1.5rem; }
+.author-portrait img { display: block; width: 100%; max-width: 220px; height: auto; }
+.author-portrait figcaption { margin-top: .5rem; color: var(--muted); font-size: .75rem; line-height: 1.5; }
 .reading-start { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8rem; margin: 2rem 0 3rem; font-size: .9rem; }
 .primary-link { display: inline-block; padding: .8rem 1.35rem; border-radius: 2px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; }
 .primary-link:hover { background: var(--red-dark); color: #fff; }
@@ -287,6 +294,10 @@ mark { padding: .05em; background: var(--mark-bg); color: var(--mark-ink); }
   .page-turn { gap: 1rem; }
   .single-toc ul { columns: 1; }
   .prose .note { padding: .7rem; }
+  .prose table.author-profiles, .prose table.author-profiles tbody, .prose table.author-profiles tr, .prose table.author-profiles td { display: block; width: 100%; }
+  .prose table.author-profiles td.author-bio { padding-right: 0; }
+  .prose table.author-profiles td.author-portrait-cell { width: 100%; }
+  .author-portrait { max-width: 220px; margin: 1rem 0 1.5rem; }
   .toc .toc { padding-left: 1rem; }
   .reading-start { gap: 1rem; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 0; padding: .8rem 1.2rem 1.5rem; }

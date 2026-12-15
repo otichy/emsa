@@ -64,6 +64,27 @@ def json_write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def add_duskova_portrait(fragment, image_url):
+    """Restore the portrait slot on the author page using the supplied photo."""
+    document = html.fragment_fromstring(fragment, create_parent="div")
+    table = document.find(".//table")
+    if table is None:
+        raise ValueError("The author profile table is missing")
+    cells = table.xpath("./tbody/tr[1]/td")
+    if len(cells) != 2:
+        raise ValueError("Expected the two-column Dušková profile")
+    table.set("class", "author-profiles")
+    cells[0].set("class", "author-bio")
+    cells[1].clear()
+    cells[1].set("class", "author-portrait-cell")
+    cells[1].append(html.fragment_fromstring(
+        f'<figure class="author-portrait"><img src="{esc(image_url)}" width="1707" height="2560" '
+        'alt="Prof. PhDr. Libuše Dušková, DrSc." loading="lazy" decoding="async">'
+        '<figcaption><a href="https://genderaveda.cz/wp-content/uploads/2022/02/duskova01-scaled-1.jpg">'
+        'Zdroj fotografie</a></figcaption></figure>'))
+    return esc(document.text or "") + "".join(html.tostring(element, encoding="unicode", method="html") for element in document)
+
+
 class Site:
     def __init__(self, source, out):
         self.source, self.out = source, out
@@ -446,6 +467,9 @@ class Site:
         (self.out / "assets").mkdir(exist_ok=True)
         for filename in ["style.css", "site.js", "search.js", "autocomplete.js", "theme.js"]:
             shutil.copyfile(ROOT / "static" / filename, self.out / "assets" / filename)
+        image_assets = self.out / "assets" / "images"
+        image_assets.mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / "static" / "images" / "libuse-duskova.jpg", image_assets / "libuse-duskova.jpg")
         brand_assets = self.out / "assets" / "brand"
         brand_assets.mkdir(exist_ok=True)
         for source, target in {
@@ -470,6 +494,8 @@ class Site:
             title = self.textfield(nid, "field_titlehtml") or esc(node["title"])
             self.title_html[nid] = self.clean_html(title, current, nid)
             self.body_html[nid] = self.clean_html(self.textfield(nid, "body"), current, nid)
+            if nid == 376:
+                self.body_html[nid] = add_duskova_portrait(self.body_html[nid], self.relative(current, "assets/images/libuse-duskova.jpg"))
             if node["type"] in {"citace", "ezdroje"}:
                 self.body_html[nid] += self.citation_html(nid, current)
             self.public.append({
