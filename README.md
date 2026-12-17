@@ -1,6 +1,6 @@
 # Static Mluvnice angličtiny
 
-Open **[site/index.html](site/index.html)** in a browser. The generated website works directly from disk, including search, and can also be hosted by any static web server. It needs no Drupal, database, PHP, npm, or external services.
+Open **[index.html](index.html)** in a browser; it forwards to **[site/index.html](site/index.html)**. The generated website works directly from disk, including search, and can also be hosted by any static web server. It needs no Drupal, database, PHP, npm, or external services.
 
 **[emsa-static.zip](emsa-static.zip)** contains the ready-to-use website. Extract it and open `index.html`, or upload its contents to a static host.
 
@@ -84,6 +84,33 @@ Silka Regular and Regular Italic are self-hosted from the supplied webfont packa
 
 To deploy, upload the **contents of `site/`** to the static host. The generated site is self-contained; the SQL dump and Python scripts are not part of the deployed website. It can be served from a subdirectory without configuration.
 
+## Hosting with the server pointing to `/emsa`
+
+If the server points to the project folder instead of `site/`, upload these two items, keeping the directory structure:
+
+```text
+emsa/
+├── index.html          # Redirects to site/index.html
+└── site/               # Copy this entire folder, including all subfolders
+    ├── index.html
+    ├── assets/         # CSS, JavaScript, search indexes, fonts, logos, portrait
+    ├── data/
+    ├── autori/
+    └── ...             # All the other generated pages and chapter folders
+```
+
+Opening the root automatically forwards to `site/index.html`. The redirect uses a relative URL, so it works both when `/emsa` is the server's document root and when the public URL includes an `/emsa/` prefix. With JavaScript enabled, query parameters and anchors are preserved; an immediate HTML redirect and a clickable link provide fallbacks.
+
+Only the root `index.html` and the complete generated `site/` folder are needed on this server. Keep the SQL backup, `.git/`, `.github/`, `scripts/`, `tests/`, `static/`, `brand/`, and local build files off the public server. After editing and reindexing locally, upload the changed files under `site/`.
+
+To preview this same arrangement locally, run from the project folder:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8765/>. The existing GitHub Pages workflow continues to publish `site/` directly; this root redirect is for servers hosting the project directory.
+
 ## GitHub Pages
 
 The repository is `otichy/emsa`; the Pages URL is <https://otichy.github.io/emsa/>. The workflow in `.github/workflows/pages.yml` checks the generated files and publishes **only `site/`** on pushes to `main` that change the website or deployment workflow. It can also be started manually from the Actions tab. Pages must use **GitHub Actions** as its publishing source in the repository settings.
@@ -115,6 +142,7 @@ At the site's maintainer's request, the department attribution has been updated 
 | Path | Purpose |
 | --- | --- |
 | `site/` | Ready-to-use static website |
+| `index.html` | Entry redirect when the server hosts the project directory |
 | `static/` | CSS and browser JavaScript sources |
 | `brand/` | Supplied FF UK identity guides and original logo artwork |
 | `scripts/drupal_dump.py` | Non-executing MySQL INSERT reader |
